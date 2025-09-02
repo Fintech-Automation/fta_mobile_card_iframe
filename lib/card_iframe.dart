@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+
+class CardIframeWidget extends StatefulWidget {
+  const CardIframeWidget({
+    required this.authenticationKey,
+    this.templateWithBalance = false,
+    required this.backgroundImageUrl,
+    required this.businessLogoUrl,
+    required this.primaryColor,
+    required this.primaryFontcolor,
+    required this.secondaryColor,
+    required this.secondaryFontcolor,
+    required this.businessName,
+    super.key,
+  });
+
+  final String authenticationKey;
+
+  final bool templateWithBalance;
+
+  final String backgroundImageUrl;
+
+  final String businessName;
+
+  final String businessLogoUrl;
+
+  final Color primaryColor;
+
+  final Color primaryFontcolor;
+
+  final Color secondaryColor;
+
+  final Color secondaryFontcolor;
+
+  @override
+  State<CardIframeWidget> createState() => _CardIframeWidgetState();
+}
+
+class _CardIframeWidgetState extends State<CardIframeWidget>
+    with AutomaticKeepAliveClientMixin {
+  String colorToHexNoAlpha(Color color) {
+    return '#${color.value.toRadixString(16).padLeft(8, '0').substring(2)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        double scale = constraints.maxWidth / 500;
+        return SizedBox(
+          height: 315 * scale,
+          child: InAppWebView(
+            initialData: InAppWebViewInitialData(
+              data: """<!DOCTYPE html>
+                <html lang="en">
+
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=$scale">
+                    <title>Card Iframe</title>
+                    <script src="https://iframe-dev.accelerationcloud.com/card-iframe.min.js"></script>
+                    <style>
+                        #root {
+                            width: 100%;
+                        }
+                    </style>
+                </head>
+
+                <body style="padding: 0; margin: 0;">
+                    <div id="iframe-container" style="width: 100%; display: flex; justify-content: center;"></div>
+                </body>
+                <script>
+                    window.onload = function () {
+                        var iframe = new Card.Iframe('#iframe-container',
+                            {
+                                authenticationKey: '${widget.authenticationKey}',
+                                templateWithBalance:'${widget.templateWithBalance == true ? 'true' : 'false'}' ,
+                                backgroundImageUrl: '${widget.backgroundImageUrl}' ,
+                                businessName: '${widget.businessName}',
+                                businessLogoUrl: '${widget.businessLogoUrl}',
+                                primaryColor: '${colorToHexNoAlpha(widget.primaryColor)}',
+                                primaryFontcolor: '${colorToHexNoAlpha(widget.primaryFontcolor)}',
+                                secondaryColor: '${colorToHexNoAlpha(widget.secondaryColor)}',
+                                secondaryFontcolor: '${colorToHexNoAlpha(widget.secondaryFontcolor)}',
+                            }
+                        );
+                    }
+                </script>
+
+                </html>""",
+            ),
+            initialSettings: InAppWebViewSettings(
+              supportZoom: true,
+              // maximumZoomScale: scale,
+              // initialScale: (scale % 100).ceil(),
+              verticalScrollBarEnabled: false,
+              enableViewportScale: false,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}
