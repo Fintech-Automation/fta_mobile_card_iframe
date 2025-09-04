@@ -5,13 +5,13 @@ class CardIframeWidget extends StatefulWidget {
   const CardIframeWidget({
     required this.authenticationKey,
     this.templateWithBalance = false,
-    required this.backgroundImageUrl,
-    required this.businessLogoUrl,
-    required this.primaryColor,
-    required this.primaryFontcolor,
-    required this.secondaryColor,
-    required this.secondaryFontcolor,
-    required this.businessName,
+    this.backgroundImageUrl,
+    this.businessLogoUrl,
+    this.primaryColor = const Color(0xff595e63),
+    this.primaryFontcolor = const Color(0xffffffcc),
+    this.secondaryColor = const Color(0xff323538),
+    this.secondaryFontcolor = const Color(0xffffffff),
+    this.businessName,
     super.key,
   });
 
@@ -19,11 +19,11 @@ class CardIframeWidget extends StatefulWidget {
 
   final bool templateWithBalance;
 
-  final String backgroundImageUrl;
+  final String? backgroundImageUrl;
 
-  final String businessName;
+  final String? businessName;
 
-  final String businessLogoUrl;
+  final String? businessLogoUrl;
 
   final Color primaryColor;
 
@@ -60,7 +60,7 @@ class _CardIframeWidgetState extends State<CardIframeWidget>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=$scale">
                     <title>Card Iframe</title>
-                    <script src="https://iframe-dev.accelerationcloud.com/card-iframe.min.js"></script>
+                    <script src="https://iframe.accelerationcloud.com/card-iframe.min.js"></script>
                     <style>
                         #root {
                             width: 100%;
@@ -76,10 +76,10 @@ class _CardIframeWidgetState extends State<CardIframeWidget>
                         var iframe = new Card.Iframe('#iframe-container',
                             {
                                 authenticationKey: '${widget.authenticationKey}',
-                                templateWithBalance:'${widget.templateWithBalance == true ? 'true' : 'false'}' ,
-                                backgroundImageUrl: '${widget.backgroundImageUrl}' ,
-                                businessName: '${widget.businessName}',
-                                businessLogoUrl: '${widget.businessLogoUrl}',
+                                templateWithBalance: ${widget.templateWithBalance == true ? 'true' : 'false'},
+                                ${widget.backgroundImageUrl?.isNotEmpty == true ? 'backgroundImageUrl: "${widget.backgroundImageUrl}",' : ''}
+                                ${widget.businessLogoUrl?.isNotEmpty == true ? 'businessLogoUrl: "${widget.businessLogoUrl}",' : ''}
+                                ${widget.businessName?.isNotEmpty == true ? 'businessName: "${widget.businessName}",' : ''}
                                 primaryColor: '${colorToHexNoAlpha(widget.primaryColor)}',
                                 primaryFontcolor: '${colorToHexNoAlpha(widget.primaryFontcolor)}',
                                 secondaryColor: '${colorToHexNoAlpha(widget.secondaryColor)}',

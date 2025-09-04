@@ -30,6 +30,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  bool show = false;
+
   TextEditingController businessName = TextEditingController();
 
   TextEditingController token = TextEditingController();
@@ -63,7 +65,7 @@ class _MyHomePageState extends State<MyHomePage> {
             TextField(
               controller: token,
               decoration: const InputDecoration(
-                labelText: 'Authentication Key',
+                labelText: 'Authentication Key *',
               ),
             ),
             TextField(
@@ -78,30 +80,40 @@ class _MyHomePageState extends State<MyHomePage> {
                 labelText: 'Business Logo Url',
               ),
             ),
+            CheckboxListTile(
+                title: const Text('Template With Balance'),
+                value: templateWithBalance,
+                onChanged: (value) {
+                  setState(() {
+                    templateWithBalance = value ?? false;
+                  });
+                }),
             const SizedBox(
               height: 16,
             ),
             ElevatedButton(
               onPressed: () {
-                setState(() {});
+                setState(() {
+                  show = !show;
+                });
               },
               child: const Text('OK'),
             ),
             const SizedBox(
               height: 16,
             ),
-            if (token.text.isNotEmpty == true)
+            if (show && token.text.isNotEmpty == true)
               CardIframeWidget(
                 authenticationKey: token.text,
                 backgroundImageUrl: backgroundImageUrl.text,
                 businessLogoUrl: businessLogoUrl.text,
-                primaryColor: const Color(0xff595e63),
-                primaryFontcolor: const Color(0xffFFFFFF),
-                secondaryColor: const Color(0xff323538),
-                secondaryFontcolor: const Color(0xffFFFFFF),
+                // primaryColor: Colors.black,
+                // primaryFontcolor: Colors.red,
+                // secondaryColor: Colors.blue,
+                // secondaryFontcolor: Colors.yellow,
                 businessName: businessName.text,
                 templateWithBalance: templateWithBalance,
-              )
+              ),
           ],
         ),
       ),
