@@ -40,7 +40,6 @@ class CardIframeWidget extends StatefulWidget {
 class _CardIframeWidgetState extends State<CardIframeWidget>
     with AutomaticKeepAliveClientMixin {
   String colorToHexNoAlpha(Color color) {
-    print(color);
     return '#${color.value.toRadixString(16).padLeft(8, '0').substring(2)}';
   }
 
