@@ -7,10 +7,10 @@ class CardIframeWidget extends StatefulWidget {
     this.templateWithBalance = false,
     this.backgroundImageUrl,
     this.businessLogoUrl,
-    this.primaryColor = const Color(0xff595e63),
-    this.primaryFontcolor = const Color(0xffffffcc),
-    this.secondaryColor = const Color(0xff323538),
-    this.secondaryFontcolor = const Color(0xffffffff),
+    this.primaryColor,
+    this.primaryFontcolor,
+    this.secondaryColor,
+    this.secondaryFontcolor,
     this.businessName,
     super.key,
   });
@@ -25,13 +25,13 @@ class CardIframeWidget extends StatefulWidget {
 
   final String? businessLogoUrl;
 
-  final Color primaryColor;
+  final Color? primaryColor;
 
-  final Color primaryFontcolor;
+  final Color? primaryFontcolor;
 
-  final Color secondaryColor;
+  final Color? secondaryColor;
 
-  final Color secondaryFontcolor;
+  final Color? secondaryFontcolor;
 
   @override
   State<CardIframeWidget> createState() => _CardIframeWidgetState();
@@ -40,6 +40,7 @@ class CardIframeWidget extends StatefulWidget {
 class _CardIframeWidgetState extends State<CardIframeWidget>
     with AutomaticKeepAliveClientMixin {
   String colorToHexNoAlpha(Color color) {
+    print(color);
     return '#${color.value.toRadixString(16).padLeft(8, '0').substring(2)}';
   }
 
@@ -80,10 +81,10 @@ class _CardIframeWidgetState extends State<CardIframeWidget>
                                 ${widget.backgroundImageUrl?.isNotEmpty == true ? 'backgroundImageUrl: "${widget.backgroundImageUrl}",' : ''}
                                 ${widget.businessLogoUrl?.isNotEmpty == true ? 'businessLogoUrl: "${widget.businessLogoUrl}",' : ''}
                                 ${widget.businessName?.isNotEmpty == true ? 'businessName: "${widget.businessName}",' : ''}
-                                primaryColor: '${colorToHexNoAlpha(widget.primaryColor)}',
-                                primaryFontcolor: '${colorToHexNoAlpha(widget.primaryFontcolor)}',
-                                secondaryColor: '${colorToHexNoAlpha(widget.secondaryColor)}',
-                                secondaryFontcolor: '${colorToHexNoAlpha(widget.secondaryFontcolor)}',
+                                primaryColor: '${colorToHexNoAlpha(widget.primaryColor ?? const Color(0xff595e63))}',
+                                primaryFontcolor: '${colorToHexNoAlpha(widget.primaryFontcolor ?? const Color(0xffffffcc))}',
+                                secondaryColor: '${colorToHexNoAlpha(widget.secondaryColor ?? const Color(0xff323538))}',
+                                secondaryFontcolor: '${colorToHexNoAlpha(widget.secondaryFontcolor ?? const Color(0xffffffff))}',
                             }
                         );
                     }

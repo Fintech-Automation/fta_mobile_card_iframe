@@ -44,7 +44,25 @@ class _MyHomePageState extends State<MyHomePage> {
       text:
           'https://accloud-public-storage.s3.us-east-2.amazonaws.com/AccelerationCloud.png');
 
+  TextEditingController primaryColor = TextEditingController();
+
+  TextEditingController primaryFontcolor = TextEditingController();
+
+  TextEditingController secondaryColor = TextEditingController();
+
+  TextEditingController secondaryFontcolor = TextEditingController();
+
   bool templateWithBalance = false;
+
+  Color? colorWithHexString(String hexString) {
+    if (hexString.length == 6) {
+      return Color(int.parse('0xff$hexString'));
+    } else if (hexString.length == 8) {
+      return Color(int.parse('0x$hexString'));
+    } else {
+      return null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +98,30 @@ class _MyHomePageState extends State<MyHomePage> {
                 labelText: 'Business Logo Url',
               ),
             ),
+            TextField(
+              controller: primaryColor,
+              decoration: const InputDecoration(
+                labelText: 'Primary Color',
+              ),
+            ),
+            TextField(
+              controller: primaryFontcolor,
+              decoration: const InputDecoration(
+                labelText: 'Primary Fontcolor',
+              ),
+            ),
+            TextField(
+              controller: secondaryColor,
+              decoration: const InputDecoration(
+                labelText: 'Secondary Color',
+              ),
+            ),
+            TextField(
+              controller: secondaryFontcolor,
+              decoration: const InputDecoration(
+                labelText: 'Secondary Font Color',
+              ),
+            ),
             CheckboxListTile(
                 title: const Text('Template With Balance'),
                 value: templateWithBalance,
@@ -107,10 +149,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 authenticationKey: token.text,
                 backgroundImageUrl: backgroundImageUrl.text,
                 businessLogoUrl: businessLogoUrl.text,
-                // primaryColor: Colors.black,
-                // primaryFontcolor: Colors.red,
-                // secondaryColor: Colors.blue,
-                // secondaryFontcolor: Colors.yellow,
+                primaryColor: colorWithHexString(primaryColor.text),
+                primaryFontcolor: colorWithHexString(primaryFontcolor.text),
+                secondaryColor: colorWithHexString(secondaryColor.text),
+                secondaryFontcolor: colorWithHexString(secondaryFontcolor.text),
                 businessName: businessName.text,
                 templateWithBalance: templateWithBalance,
               ),

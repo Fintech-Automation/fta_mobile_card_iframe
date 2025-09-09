@@ -1,7 +1,8 @@
 name: fta_mobile_card_iframe
-description: "A new Flutter package project."
+description: "The FTA Card SDK allows you to securely display card details in your application. It provides a customizable card component that shows credit/debit card information with proper security measures.The SDK handles authentication, data decryption, and secure display of sensitive card information with a toggle to show/hide card details for enhanced security."
 version: 0.0.1
-homepage:
+homepage: https://github.com/Fintech-Automation/fta_mobile_card_iframe
+repository: https://github.com/Fintech-Automation/fta_mobile_card_iframe
 
 environment:
   sdk: '>=3.3.4 <4.0.0'
